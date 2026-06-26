@@ -18,43 +18,43 @@ class KNN:
         with open(self.__train_data) as csv_file:
             csv_reader = csv.reader(csv_file)
             next(csv_reader)
-            train_obs = []
 
             for record in csv_reader:
-                self.__trainset.append(np.array([int(record[1]), int(record[2]), int(record[3]), int(record[4])]))
+                self.__x_train.append(np.array([float(record[1]), float(record[2]), float(record[3]), float(record[4])]))
                 self.__y_train.append(record[5])
                 
-    def get_trainset(self):
+    
+        
+        #TODO: complete distance(), find_nearest(), classify()
 
-        print(self.__x_train)
-        print(self.__y_train)
+
+    def distance(self, target):
+
+        distances = []
+        length = len(self.__x_train)
+        
+        for index in range(0, length):
+            train_obs = self.__x_train[index]
+            dist = np.linalg.norm(target - train_obs)
+            distances.append(dist)
+
+        return distances
+
+
+    def find_neighbors(self, distances):
+
+        length = len(distances)
+        neighbors = []
+        k = self.__k
+
         
 
 
-
-# def distance(obs, target):
-
-#     length = len(target)
-#     sum = 0
-    
-#     for index in range(0, length):
-#         sum += (target[index] - obs[index]) ** 2
-
-#     return math.sqrt(sum)
+            
 
 
-# def find_nearest(k, distances):
-
-#     length = len(distances)
-
-#     while k != 0:
-
-#         nearest_obs = min(distances)
-
-
-
-k = KNN(3, "train_set.csv")
-print(k.get_trainset())
+k = KNN(3, "K-Nearest Neighbors for Iris Flower Classification/train_set.csv")
+print(min(k.distance(np.array([0,0,0,0]))))
 
 
 
