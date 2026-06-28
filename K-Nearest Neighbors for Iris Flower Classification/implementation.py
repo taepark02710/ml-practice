@@ -22,10 +22,6 @@ class KNN:
             for record in csv_reader:
                 self.__x_train.append(np.array([float(record[1]), float(record[2]), float(record[3]), float(record[4])]))
                 self.__y_train.append(record[5])
-                
-    
-        
-        #TODO: complete distance(), find_nearest(), classify()
 
 
     def distance(self, target):
@@ -41,11 +37,51 @@ class KNN:
         return distances
 
 
-    def find_neighbors(self, distances):
+    def find_neighbor_index(self, distances):
 
-        length = len(distances)
-        neighbors = []
+        neighbor_index = []
         k = self.__k
+
+        while k != 0:
+            
+            min_obs = min(distances)
+            i = distances.index(min_obs)
+            neighbor_index.append(i)
+            distances.pop(i)
+            k -= 1
+
+        return neighbor_index
+    
+    def estimate(self, neighbor, neighbor_index):
+
+        i = 0
+        for index in neighbor_index:
+            if self.__y_train[index] == neighbor:
+                i += 1
+        
+        return i / self.__k
+    
+    def classify(self, target):
+
+        distances = self.distance(target)
+        neighbor_index = self.find_neighbor_index(distances)
+        max_prob = 0 
+        max_neighbor = None
+
+        for index in neighbor_index:
+            neighbor = self.__y_train[index]
+            est_prob = self.estimate(neighbor, neighbor_index)
+            if est_prob >= max_prob:
+                max_neighbor = neighbor
+                max_prob = est_prob
+
+        return max_neighbor
+        
+
+
+        
+            
+
 
         
 
@@ -54,7 +90,8 @@ class KNN:
 
 
 k = KNN(3, "K-Nearest Neighbors for Iris Flower Classification/train_set.csv")
-print(min(k.distance(np.array([0,0,0,0]))))
+j = k.classify(np.array([0,0,0,0]))
+# Error - one time.
 
 
 
